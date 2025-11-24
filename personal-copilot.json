@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "policy_id": "PERSONAL-COPILOT",
+    "kind": "copilot",
+    "version": "1.0.0",
+    "owner": "Personal Automation Guild",
+    "updated_at": "2025-11-24T00:00:00Z"
+  },
+  "scope": {
+    "agents": [
+      "personal_governor"
+    ],
+    "capabilities": [
+      "local run",
+      "evidence upload"
+    ]
+  },
+  "controls": [
+    {
+      "id": "PER-COP-001",
+      "title": "Genesis trace enabled",
+      "description": "Every run must emit entries to the Genesis trace log.",
+      "severity": "medium",
+      "enforcement": "warn",
+      "target": "sovereign_boundaries.cwd",
+      "expectation": {
+        "operator": "defined"
+      }
+    },
+    {
+      "id": "PER-COP-002",
+      "title": "Cache pinning asserted",
+      "description": "Personal workflows rely on pip cache to speed iterative work.",
+      "severity": "low",
+      "enforcement": "warn",
+      "target": "cache.pip",
+      "expectation": {
+        "operator": "truthy"
+      }
+    }
+  ],
+  "evidence": {
+    "dashboard": "artifacts/meta_mega_codex/dashboard.json"
+  }
+}

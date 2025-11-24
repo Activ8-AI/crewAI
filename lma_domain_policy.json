@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "policy_id": "LMA-DOMAIN",
+    "kind": "domain",
+    "version": "1.0.0",
+    "owner": "LMAOS Governance Board",
+    "updated_at": "2025-11-24T00:00:00Z"
+  },
+  "scope": {
+    "charter": "Meta Mega Codex",
+    "domain": "LMAOS Platform",
+    "sovereign_boundary": "lmaos"
+  },
+  "controls": [
+    {
+      "id": "LMA-DOM-001",
+      "title": "Token boundary enforcement",
+      "description": "PAT_LMA must be the only LMA-bound token exposed during sweeps.",
+      "severity": "critical",
+      "enforcement": "block",
+      "target": "tokens.available",
+      "expectation": {
+        "operator": "contains",
+        "value": "PAT_LMA"
+      },
+      "guidance": "Inject PAT_LMA via secret scopes dedicated to LMA sweeps."
+    },
+    {
+      "id": "LMA-DOM-002",
+      "title": "Runtime platform is Linux",
+      "description": "LMA sweeps execute exclusively on linux-based runners.",
+      "severity": "medium",
+      "enforcement": "warn",
+      "target": "runtime.platform",
+      "expectation": {
+        "operator": "equals",
+        "value": "linux"
+      }
+    },
+    {
+      "id": "LMA-DOM-003",
+      "title": "Workspace root immutability",
+      "description": "Workspace root must remain under /workspace to prevent bleed.",
+      "severity": "high",
+      "enforcement": "block",
+      "target": "sovereign_boundaries.workspace_root",
+      "expectation": {
+        "operator": "contains",
+        "value": "/workspace"
+      }
+    }
+  ],
+  "evidence": {
+    "required_fields": [
+      "control_id",
+      "status",
+      "details"
+    ],
+    "retention_days": 30
+  }
+}

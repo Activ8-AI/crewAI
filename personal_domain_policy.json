@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "policy_id": "PERSONAL-DOMAIN",
+    "kind": "domain",
+    "version": "1.0.0",
+    "owner": "Personal Automation Guild",
+    "updated_at": "2025-11-24T00:00:00Z"
+  },
+  "scope": {
+    "charter": "Meta Mega Codex",
+    "domain": "Personal",
+    "sovereign_boundary": "personal"
+  },
+  "controls": [
+    {
+      "id": "PER-DOM-001",
+      "title": "Personal PAT availability",
+      "description": "PAT_PERSONAL must be provisioned before executing sweeps.",
+      "severity": "high",
+      "enforcement": "block",
+      "target": "tokens.available",
+      "expectation": {
+        "operator": "contains",
+        "value": "PAT_PERSONAL"
+      }
+    },
+    {
+      "id": "PER-DOM-002",
+      "title": "Watchdog registration",
+      "description": "Watchdog must receive events to detect stale executions.",
+      "severity": "medium",
+      "enforcement": "warn",
+      "target": "cache.pip",
+      "expectation": {
+        "operator": "truthy"
+      }
+    }
+  ],
+  "evidence": {
+    "required_fields": [
+      "control_id",
+      "status"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+name: Governor Failover Drill
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "45 */12 * * *"
+
+jobs:
+  failover:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4.1.0
+      - name: Setup Python
+        uses: actions/setup-python@v4.7.0
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install runtime dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install uv
+      - name: Run resilient governor runner
+        env:
+          PAT_ACTIV8_AI: ${{ secrets.PAT_ACTIV8_AI }}
+          PAT_LMA: ${{ secrets.PAT_LMA }}
+          PAT_PERSONAL: ${{ secrets.PAT_PERSONAL }}
+        run: python resilient_governor_runner.py

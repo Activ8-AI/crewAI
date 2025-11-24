@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "policy_id": "ACTIV8-COPILOT",
+    "kind": "copilot",
+    "version": "1.0.0",
+    "owner": "Activ8 AI Control Plane",
+    "updated_at": "2025-11-24T00:00:00Z"
+  },
+  "scope": {
+    "agents": [
+      "activ8_governor"
+    ],
+    "capabilities": [
+      "policy sweep",
+      "artifact upload"
+    ]
+  },
+  "controls": [
+    {
+      "id": "ACT-COP-001",
+      "title": "Pinned checkout action",
+      "description": "GitHub Actions must pin actions/checkout to v4.1.0 per charter.",
+      "severity": "high",
+      "enforcement": "block",
+      "target": "versions.actions_checkout",
+      "expectation": {
+        "operator": "equals",
+        "value": "v4.1.0"
+      }
+    },
+    {
+      "id": "ACT-COP-002",
+      "title": "Pinned setup-python action",
+      "description": "actions/setup-python must remain on v4.7.0.",
+      "severity": "high",
+      "enforcement": "block",
+      "target": "versions.actions_setup_python",
+      "expectation": {
+        "operator": "equals",
+        "value": "v4.7.0"
+      }
+    },
+    {
+      "id": "ACT-COP-003",
+      "title": "Pip caching enabled",
+      "description": "Pip cache must remain enabled for deterministic wheel reuse.",
+      "severity": "medium",
+      "enforcement": "warn",
+      "target": "cache.pip",
+      "expectation": {
+        "operator": "truthy"
+      }
+    },
+    {
+      "id": "ACT-COP-004",
+      "title": "Trace workflow label present",
+      "description": "Workflow name must be surfaced for telemetry linking.",
+      "severity": "low",
+      "enforcement": "warn",
+      "target": "ci.workflow",
+      "expectation": {
+        "operator": "defined"
+      }
+    }
+  ],
+  "evidence": {
+    "dashboard": "artifacts/meta_mega_codex/dashboard.json"
+  }
+}

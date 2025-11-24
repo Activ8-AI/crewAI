@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "policy_id": "LMA-COPILOT",
+    "kind": "copilot",
+    "version": "1.0.0",
+    "owner": "LMAOS Control Systems",
+    "updated_at": "2025-11-24T00:00:00Z"
+  },
+  "scope": {
+    "agents": [
+      "lma_governor"
+    ]
+  },
+  "controls": [
+    {
+      "id": "LMA-COP-001",
+      "title": "Watchdog hook configured",
+      "description": "Retry controller must emit watchdog events for telemetry.",
+      "severity": "medium",
+      "enforcement": "warn",
+      "target": "determinism.uv_lock",
+      "expectation": {
+        "operator": "truthy"
+      },
+      "guidance": "Share uv.lock to the watchdog for zero drift validation."
+    },
+    {
+      "id": "LMA-COP-002",
+      "title": "Workflow name surfaced",
+      "description": "Ensure RUNNER workflow name is present.",
+      "severity": "low",
+      "enforcement": "warn",
+      "target": "ci.workflow",
+      "expectation": {
+        "operator": "defined"
+      }
+    }
+  ],
+  "evidence": {
+    "dashboard": "artifacts/meta_mega_codex/dashboard.json"
+  }
+}

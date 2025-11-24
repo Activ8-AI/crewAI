@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "policy_id": "ACTIV8-DOMAIN",
+    "kind": "domain",
+    "version": "1.0.0",
+    "owner": "Activ8 AI Governance Office",
+    "updated_at": "2025-11-24T00:00:00Z"
+  },
+  "scope": {
+    "charter": "Meta Mega Codex",
+    "domain": "Activ8 AI Production",
+    "sovereign_boundary": "activ8"
+  },
+  "controls": [
+    {
+      "id": "ACT-DOM-001",
+      "title": "Sovereign workspace root",
+      "description": "Governors must pin execution inside the Activ8 sovereign workspace boundary.",
+      "severity": "critical",
+      "enforcement": "block",
+      "target": "sovereign_boundaries.workspace_root",
+      "expectation": {
+        "operator": "contains",
+        "value": "/workspace"
+      },
+      "guidance": "Use containerized runners scoped to /workspace."
+    },
+    {
+      "id": "ACT-DOM-002",
+      "title": "Deterministic dependency lock",
+      "description": "A uv.lock artifact is required to honor deterministic dependency pins.",
+      "severity": "high",
+      "enforcement": "block",
+      "target": "determinism.uv_lock",
+      "expectation": {
+        "operator": "truthy"
+      },
+      "guidance": "Generate uv.lock via `uv lock` and commit the artifact."
+    },
+    {
+      "id": "ACT-DOM-003",
+      "title": "Pinned GitHub runner version",
+      "description": "GitHub workflows must target ubuntu-22.04 for reproducibility.",
+      "severity": "medium",
+      "enforcement": "warn",
+      "target": "ci.os",
+      "expectation": {
+        "operator": "equals",
+        "value": "ubuntu-22.04"
+      },
+      "guidance": "Set `runs-on: ubuntu-22.04` in every governor workflow."
+    },
+    {
+      "id": "ACT-DOM-004",
+      "title": "Activ8 token availability",
+      "description": "PAT_ACTIV8_AI must be accessible to perform authenticated sweeps.",
+      "severity": "high",
+      "enforcement": "block",
+      "target": "tokens.available",
+      "expectation": {
+        "operator": "contains",
+        "value": "PAT_ACTIV8_AI"
+      },
+      "guidance": "Supply PAT_ACTIV8_AI via repository or environment secrets."
+    }
+  ],
+  "evidence": {
+    "required_fields": [
+      "control_id",
+      "status",
+      "details",
+      "timestamp"
+    ],
+    "storage": "artifacts/meta_mega_codex/activ8"
+  }
+}
