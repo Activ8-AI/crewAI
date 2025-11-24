@@ -68,6 +68,19 @@ CrewAI AMP Suite is a comprehensive bundle tailored for organizations that requi
 
 You can try one part of the suite the [Crew Control Plane for free](https://app.crewai.com)
 
+## Meta Mega Codex Runtime
+
+The repository now bundles the Meta Mega Codex runtime—a lightweight relay → executor → logger → evaluation → digest pipeline that mirrors the CFMS invariants described in `stacks/_cfms_invariants.yaml`. The runtime lives alongside the CrewAI sources so that charter-standard personas can be evaluated without leaving this repo.
+
+### Quickstart
+1. `python3 -m venv .venv && source .venv/bin/activate`
+2. `pip install -r requirements.txt`
+3. `mkdir -p PreservationVault`
+4. `git init PreservationVault && git -C PreservationVault commit --allow-empty -m "Vault init"`
+5. `./run_and_log.sh stacks/kim_watson_stack.yaml kim advisor`
+
+Once a run completes you will find relay, executor, and logger artifacts inside `PreservationVault/runs/<timestamp>`. The evaluation template (`codex_evaluation.json`) is copied into each run so reviewers can score outputs before executing `codex_digest_report.py` to build the weekly digest in `PreservationVault/digests/`.
+
 ## Crew Control Plane Key Features:
 
 - **Tracing & Observability**: Monitor and track your AI agents and workflows in real-time, including metrics, logs, and traces.

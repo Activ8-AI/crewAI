@@ -1,0 +1,22 @@
+modules:
+  relay:
+    summary: "Routes persona+role requests to drop-in stacks."
+    policies:
+      - "Only dispatch stacks whose routing matches the requested persona and role."
+      - "Record which CFMS invariants were loaded per run."
+  executor:
+    summary: "Applies stack instructions and produces normalized JSON."
+    policies:
+      - "Honor CFMS invariants before generating output artifacts."
+      - "Capture advisory rationales that explain how guidance was produced."
+      - "Persist executor outputs inside the run's outputs/ folder."
+  logger:
+    summary: "Captures environment, git, and relay context."
+    policies:
+      - "Mirror relay metadata so PreservationVault remains append-only."
+      - "Only include whitelisted environment variables when --record-env is used."
+  digest:
+    summary: "Aggregates evaluations into weekly digests."
+    policies:
+      - "Compute weighted scores using codex_evaluation.json criteria."
+      - "Surface missing evaluation data without failing."

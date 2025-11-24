@@ -1,0 +1,8 @@
+environment:
+  name: "meta-mega-codex"
+  timezone: "UTC"
+  data_retention_days: 30
+  vault_path: "PreservationVault"
+  default_persona: "kim"
+  default_role: "advisor"
+  notes: "Environment values feed the relay/logger but never overwrite stack directives."
