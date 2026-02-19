@@ -49,21 +49,23 @@ def _load_stack_with_includes(path: Path, seen: Optional[Set[Path]] = None) -> D
     if resolved in seen:
         raise CodexRelayError(f"Circular include detected for {resolved}")
     seen.add(resolved)
+    try:
+        data = _load_yaml(resolved)
+        includes = data.get("include", [])
+        if isinstance(includes, str):
+            includes = [includes]
 
-    data = _load_yaml(resolved)
-    includes = data.get("include", [])
-    if isinstance(includes, str):
-        includes = [includes]
+        merged: Dict[str, Any] = {}
+        for include in includes:
+            include_path = (resolved.parent / include).resolve()
+            merged = _deep_merge(merged, _load_stack_with_includes(include_path, seen))
 
-    merged: Dict[str, Any] = {}
-    for include in includes:
-        include_path = (resolved.parent / include).resolve()
-        merged = _deep_merge(merged, _load_stack_with_includes(include_path, seen))
-
-    own_data = dict(data)
-    own_data.pop("include", None)
-    merged = _deep_merge(merged, own_data)
-    return merged
+        own_data = dict(data)
+        own_data.pop("include", None)
+        merged = _deep_merge(merged, own_data)
+        return merged
+    finally:
+        seen.remove(resolved)
 
 
 def _find_stack_file(stacks_dir: Path, persona: str, role: str) -> Path:

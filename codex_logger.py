@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-SAFE_ENV_PREFIXES = ("CODEX_", "CFMS_", "GITHUB_", "CI")
+SAFE_ENV_PREFIXES = ("CODEX_", "CFMS_", "GITHUB_")
 
 
 class CodexLoggerError(RuntimeError):
@@ -61,7 +61,7 @@ def _environment_snapshot(record_env: bool) -> Dict[str, Any]:
         whitelisted = {
             key: value
             for key, value in os.environ.items()
-            if key.startswith(SAFE_ENV_PREFIXES)
+            if key == "CI" or key.startswith(SAFE_ENV_PREFIXES)
         }
         snapshot["env_whitelist"] = whitelisted
     return snapshot

@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "*/15 * * * *"
 
+permissions:
+  contents: write
+
 jobs:
   run-codex:
     runs-on: ubuntu-latest
@@ -13,5 +16,21 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
+      - name: Initialize PreservationVault repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p PreservationVault
+          git init PreservationVault
+          git -C PreservationVault config user.name "github-actions[bot]"
+          git -C PreservationVault config user.email "github-actions[bot]@users.noreply.github.com"
+          git -C PreservationVault remote remove origin 2>/dev/null || true
+          git -C PreservationVault remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git -C PreservationVault fetch origin preservation-vault || true
+          if git -C PreservationVault show-ref --verify --quiet refs/remotes/origin/preservation-vault; then
+            git -C PreservationVault checkout -B preservation-vault origin/preservation-vault
+          else
+            git -C PreservationVault checkout -B preservation-vault
+          fi
       - run: ./run_and_log.sh stacks/kim_watson_stack.yaml kim advisor
-      - run: cd PreservationVault && git push
+      - run: cd PreservationVault && git push -u origin preservation-vault

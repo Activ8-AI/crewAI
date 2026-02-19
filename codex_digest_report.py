@@ -42,7 +42,30 @@ def _collect_runs(vault_root: Path) -> Iterable[Path]:
     runs_dir = vault_root / "runs"
     if not runs_dir.exists():
         return []
-    return sorted(path for path in runs_dir.iterdir() if path.is_dir())
+
+    def _looks_like_run_dir(path: Path) -> bool:
+        return any(
+            candidate.exists()
+            for candidate in (
+                path / "relay.json",
+                path / "evaluation.json",
+                path / "log.json",
+                path / "outputs" / "relay_record.json",
+            )
+        )
+
+    run_dirs: set[Path] = set()
+    for path in sorted(candidate for candidate in runs_dir.iterdir() if candidate.is_dir()):
+        if _looks_like_run_dir(path):
+            run_dirs.add(path)
+            continue
+
+        # Support nested run layouts like runs/YYYY-MM-DD/HHMMSS/
+        for child in sorted(candidate for candidate in path.iterdir() if candidate.is_dir()):
+            if _looks_like_run_dir(child):
+                run_dirs.add(child)
+
+    return sorted(run_dirs)
 
 
 def _load_relay(run_dir: Path) -> Optional[Dict[str, Any]]:
